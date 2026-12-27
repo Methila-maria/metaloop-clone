@@ -35,9 +35,33 @@ export const LOGIN_ROUTE = '/login/' as const;
 export type SolutionRoutePath =
   (typeof SOLUTION_ROUTES)[keyof typeof SOLUTION_ROUTES];
 
+const BASE_PREFIX = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+
+/** Strips the deployed base path (e.g. /metaloop-clone) so route matching stays root-relative */
+export function stripBase(pathname: string): string {
+  if (!BASE_PREFIX) return pathname || '/';
+  if (pathname === BASE_PREFIX || pathname === `${BASE_PREFIX}/`) return '/';
+  if (pathname.startsWith(`${BASE_PREFIX}/`)) {
+    return pathname.slice(BASE_PREFIX.length) || '/';
+  }
+  return pathname || '/';
+}
+
+/** Prefixes internal root-relative hrefs with the deployed base path */
+export function withBase(href: string): string {
+  if (
+    !BASE_PREFIX ||
+    !href.startsWith('/') ||
+    href.startsWith('//')
+  ) {
+    return href;
+  }
+  return `${BASE_PREFIX}${href}`;
+}
+
 /** Normalizes paths so /solutions/buying and /solutions/buying/ resolve identically */
 export function normalizePath(pathname: string): string {
-  const clean = pathname.split('?')[0].split('#')[0] || '/';
+  const clean = stripBase(pathname.split('?')[0].split('#')[0] || '/');
   if (clean === '/') return '/';
   return clean.endsWith('/') ? clean : `${clean}/`;
 }
@@ -117,13 +141,13 @@ export function useAppRouter() {
     const activePath = normalizePath(window.location.pathname);
 
     if (nextPath !== activePath) {
-      window.history.pushState({}, '', `${nextPath}${hash}`);
+      window.history.pushState({}, '', withBase(`${nextPath}${hash}`));
       setCurrentPath(nextPath);
       window.setTimeout(() => {
         scrollToHashOrTop(hash);
       }, 40);
     } else if (hash) {
-      window.history.replaceState({}, '', `${nextPath}${hash}`);
+      window.history.replaceState({}, '', withBase(`${nextPath}${hash}`));
       scrollToHashOrTop(hash);
     } else {
       window.scrollTo({ top: 0, behavior: 'smooth' });

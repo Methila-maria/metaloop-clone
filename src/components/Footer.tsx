@@ -5,6 +5,7 @@ import {
   FOOTER_GENERAL_RIGHT,
   type LanguageCode,
 } from '../data/siteData.ts';
+import { withBase } from '../lib/router.ts';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -102,7 +103,7 @@ export function Footer({
                     {FOOTER_GENERAL_LEFT.map((item) => (
                       <li key={item.label}>
                         <a
-                          href={item.href}
+                          href={withBase(item.href)}
                           onClick={(e) => {
                             if (onNavigate) {
                               e.preventDefault();
@@ -120,7 +121,7 @@ export function Footer({
                     {FOOTER_GENERAL_RIGHT.map((item) => (
                       <li key={item.label}>
                         <a
-                          href={item.href}
+                          href={withBase(item.href)}
                           onClick={(e) => {
                             if (onNavigate) {
                               e.preventDefault();

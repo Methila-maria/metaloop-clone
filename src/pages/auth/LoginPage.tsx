@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { MetaloopMark } from '../../components/BrandMark.tsx';
 import { OFFICIAL_CONTACT } from '../../data/contactData.ts';
+import { withBase } from '../../lib/router.ts';
 
 interface LoginPageProps {
   onNavigate: (href: string) => void;
@@ -63,7 +64,7 @@ export function LoginPage({ onNavigate, onOpenLegal }: LoginPageProps) {
       {/* Minimal top return bar */}
       <div className="mx-auto flex w-full max-w-[1200px] items-center justify-end px-6 pt-6 sm:px-8">
         <a
-          href="/"
+          href={withBase('/')}
           onClick={(e) => {
             e.preventDefault();
             onNavigate('/');
@@ -80,7 +81,7 @@ export function LoginPage({ onNavigate, onOpenLegal }: LoginPageProps) {
         <div className="w-full max-w-[420px]">
           <div className="flex flex-col items-center text-center">
             <a
-              href="/"
+              href={withBase('/')}
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('/');
@@ -328,7 +329,7 @@ export function LoginPage({ onNavigate, onOpenLegal }: LoginPageProps) {
               Terms and Conditions
             </button>
             <a
-              href="/contact-us/"
+              href={withBase('/contact-us/')}
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('/contact-us/');

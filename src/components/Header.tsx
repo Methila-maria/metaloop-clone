@@ -7,6 +7,7 @@ import {
   NAV_DROPDOWNS,
   type LanguageCode,
 } from '../data/siteData.ts';
+import { withBase } from '../lib/router.ts';
 
 interface HeaderProps {
   language: LanguageCode;
@@ -157,7 +158,7 @@ export function Header({
         <div className="flex h-full w-full items-center justify-between px-5 sm:px-6 lg:px-6 xl:px-[50px]">
           {/* Brand Zone */}
           <a
-            href="/"
+            href={withBase('/')}
             onClick={(e) => {
               e.preventDefault();
               closeAllMenus();
@@ -267,7 +268,7 @@ export function Header({
                               return (
                                 <a
                                   key={item.label}
-                                  href={item.href}
+                                  href={isExternal ? item.href : withBase(item.href)}
                                   role="menuitem"
                                   target={isExternal ? '_blank' : undefined}
                                   rel={isExternal ? 'noopener noreferrer' : undefined}
@@ -298,7 +299,7 @@ export function Header({
               })}
 
               <a
-                href="/contact-us/"
+                href={withBase('/contact-us/')}
                 aria-current={currentPath === '/contact-us/' ? 'page' : undefined}
                 onClick={(e) => {
                   e.preventDefault();
@@ -551,7 +552,7 @@ export function Header({
                                 return (
                                   <a
                                     key={item.label}
-                                    href={item.href}
+                                    href={isExternal ? item.href : withBase(item.href)}
                                     target={isExternal ? '_blank' : undefined}
                                     rel={isExternal ? 'noopener noreferrer' : undefined}
                                     aria-current={isActiveItem ? 'page' : undefined}
@@ -580,7 +581,7 @@ export function Header({
                   );
                 })}
                 <a
-                  href="/contact-us/"
+                  href={withBase('/contact-us/')}
                   aria-current={currentPath === '/contact-us/' ? 'page' : undefined}
                   onClick={(e) => {
                     e.preventDefault();
