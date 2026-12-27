@@ -53,46 +53,6 @@ export const PAGE_META: Record<string, { title: string; description: string }> =
     description:
       'Seamless metal scrap logistics with timely pickup, prompt delivery, quality control, 24/7 visibility, and a dedicated success manager.',
   },
-  '/metals/copper/': {
-    title: 'Copper — Metaloop',
-    description: 'Copper scrap trading and sourcing route — Metaloop.',
-  },
-  '/metals/aluminum/': {
-    title: 'Aluminum — Metaloop',
-    description: 'Aluminum scrap trading and sourcing route — Metaloop.',
-  },
-  '/metals/stainless-steel/': {
-    title: 'Stainless Steel — Metaloop',
-    description: 'Stainless steel scrap trading and sourcing route — Metaloop.',
-  },
-  '/metals/ferrous/': {
-    title: 'Ferrous Metals — Metaloop',
-    description: 'Ferrous metals trading and sourcing route — Metaloop.',
-  },
-  '/metals/ferrous-metals/': {
-    title: 'Ferrous Metals — Metaloop',
-    description: 'Ferrous metals trading and sourcing route — Metaloop.',
-  },
-  '/scrap-metal-price/': {
-    title: 'Scrap Prices — Metaloop',
-    description: 'Metaloop scrap prices resource route.',
-  },
-  '/resources/scrap-prices/': {
-    title: 'Scrap Prices — Metaloop',
-    description: 'Metaloop scrap prices resource route.',
-  },
-  '/datahub/': {
-    title: 'Datahub — Metaloop',
-    description: 'Metaloop Datahub resource route.',
-  },
-  '/resources/datahub/': {
-    title: 'Datahub — Metaloop',
-    description: 'Metaloop Datahub resource route.',
-  },
-  '/resources/blog/': {
-    title: 'Blog — Metaloop',
-    description: 'Metaloop blog resource route.',
-  },
 };
 
 export const SELLING_FIVE_STEPS = [

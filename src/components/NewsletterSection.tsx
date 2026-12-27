@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { EMAIL_PATTERN } from '../lib/validation.ts';
 
 export function NewsletterSection() {
   const [email, setEmail] = useState('');
@@ -12,7 +13,7 @@ export function NewsletterSection() {
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     const trimmed = email.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
+    if (!EMAIL_PATTERN.test(trimmed)) {
       setError('Please enter a valid email address.');
       return;
     }
@@ -125,6 +126,8 @@ export function NewsletterSection() {
                   id="nl-email"
                   type="email"
                   required
+                  aria-invalid={Boolean(error)}
+                  aria-describedby={error ? 'nl-email-error' : undefined}
                   value={email}
                   onChange={(e) => {
                     setEmail(e.target.value);
@@ -160,7 +163,11 @@ export function NewsletterSection() {
                 />
               </div>
 
-              {error && <p className="text-xs font-medium text-rose-400">{error}</p>}
+              {error && (
+                <p id="nl-email-error" role="alert" className="text-xs font-medium text-rose-400">
+                  {error}
+                </p>
+              )}
 
               <div className="pt-2">
                 <button

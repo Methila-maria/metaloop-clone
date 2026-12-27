@@ -83,7 +83,7 @@ export const NAV_DROPDOWNS: NavDropdown[] = [
       },
       {
         label: 'Ferrous Metals',
-        href: '/metals/ferrous/',
+        href: '/metals/ferrous-metals/',
         description: 'HMS 1&2, shredded steel, and factory bundles.',
       },
     ],
@@ -94,17 +94,17 @@ export const NAV_DROPDOWNS: NavDropdown[] = [
     items: [
       {
         label: 'Scrap Prices',
-        href: '/scrap-metal-price/',
+        href: '/resources/scrap-prices/',
         description: 'Current market movements and pricing benchmarks.',
       },
       {
         label: 'Datahub',
-        href: '/datahub/',
+        href: '/resources/datahub/',
         description: 'Centralized view of pickups, docs, and certificates.',
       },
       {
         label: 'Blog',
-        href: 'https://blog.metaloop.com/',
+        href: '/resources/blog/',
         description: 'Market updates, buying & selling tips, and trends.',
       },
     ],
@@ -506,11 +506,11 @@ export const FOOTER_GENERAL_LEFT = [
   { label: 'Contact us', href: '/contact-us/' },
   { label: 'About us', href: '/about-us/' },
   { label: 'Impact', href: '/about-us/impact/' },
-  { label: 'Scrap prices', href: '/scrap-metal-price/' },
+  { label: 'Scrap prices', href: '/resources/scrap-prices/' },
 ];
 
 export const FOOTER_GENERAL_RIGHT = [
-  { label: 'Datahub', href: '/datahub/' },
+  { label: 'Datahub', href: '/resources/datahub/' },
   { label: 'Case studies', href: '/case-studies/' },
   { label: 'FAQ', href: '/about-us/faq/' },
 ];

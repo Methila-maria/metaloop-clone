@@ -6,8 +6,7 @@ import {
   type LanguageCode,
 } from '../data/siteData.ts';
 import { withBase } from '../lib/router.ts';
-
-const CURRENT_YEAR = new Date().getFullYear();
+import { CURRENT_YEAR } from '../lib/validation.ts';
 
 interface FooterProps {
   language: LanguageCode;
@@ -195,10 +194,11 @@ export function Footer({
               ) : (
                 <form onSubmit={handleFooterSubmit} className="mt-4 space-y-3.5">
                   <div>
-                    <label className="mb-1 block text-[11px] text-[#5B5866]">
+                    <label htmlFor="footer-nl-email" className="mb-1 block text-[11px] text-[#5B5866]">
                       Email<span className="text-rose-500">*</span>
                     </label>
                     <input
+                      id="footer-nl-email"
                       type="email"
                       required
                       value={email}
@@ -207,10 +207,11 @@ export function Footer({
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block text-[11px] text-[#5B5866]">
+                    <label htmlFor="footer-nl-first" className="mb-1 block text-[11px] text-[#5B5866]">
                       First name
                     </label>
                     <input
+                      id="footer-nl-first"
                       type="text"
                       value={firstName}
                       onChange={(e) => setFirstName(e.target.value)}
@@ -218,10 +219,11 @@ export function Footer({
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block text-[11px] text-[#5B5866]">
+                    <label htmlFor="footer-nl-last" className="mb-1 block text-[11px] text-[#5B5866]">
                       Last name
                     </label>
                     <input
+                      id="footer-nl-last"
                       type="text"
                       value={lastName}
                       onChange={(e) => setLastName(e.target.value)}

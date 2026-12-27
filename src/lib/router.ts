@@ -12,12 +12,12 @@ export const METAL_ROUTES = {
   copper: '/metals/copper/',
   aluminum: '/metals/aluminum/',
   stainlessSteel: '/metals/stainless-steel/',
-  ferrousMetals: '/metals/ferrous/',
+  ferrousMetals: '/metals/ferrous-metals/',
 } as const;
 
 export const RESOURCE_ROUTES = {
-  scrapPrices: '/scrap-metal-price/',
-  datahub: '/datahub/',
+  scrapPrices: '/resources/scrap-prices/',
+  datahub: '/resources/datahub/',
   blog: '/resources/blog/',
 } as const;
 
@@ -30,6 +30,7 @@ export const ABOUT_ROUTES = {
 } as const;
 
 export const CONTACT_ROUTE = '/contact-us/' as const;
+export const REQUEST_QUOTE_ROUTE = '/request-quote/' as const;
 export const LOGIN_ROUTE = '/login/' as const;
 
 export type SolutionRoutePath =

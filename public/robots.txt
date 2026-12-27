@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /metaloop-clone/login/
+
+Sitemap: https://methila-maria.github.io/metaloop-clone/sitemap.xml

@@ -21,6 +21,7 @@ import {
   ROLE_OPTIONS,
   type InquiryRole,
 } from '../../data/contactData.ts';
+import { EMAIL_PATTERN, PHONE_PATTERN } from '../../lib/validation.ts';
 
 interface ContactUsPageProps {
   onOpenQuote: () => void;
@@ -49,9 +50,6 @@ const INITIAL_VALUES: ContactFormValues = {
   subject: '',
   message: '',
 };
-
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const PHONE_PATTERN = /^[+\d\s().-]{6,25}$/;
 
 function validateContactForm(values: ContactFormValues): FormErrors {
   const errors: FormErrors = {};

@@ -10,14 +10,12 @@ import {
 import { MetaloopMark } from '../../components/BrandMark.tsx';
 import { OFFICIAL_CONTACT } from '../../data/contactData.ts';
 import { withBase } from '../../lib/router.ts';
+import { CURRENT_YEAR, EMAIL_PATTERN } from '../../lib/validation.ts';
 
 interface LoginPageProps {
   onNavigate: (href: string) => void;
   onOpenLegal: (tab: 'cookies' | 'privacy' | 'imprint') => void;
 }
-
-const CURRENT_YEAR = new Date().getFullYear();
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export function LoginPage({ onNavigate, onOpenLegal }: LoginPageProps) {
   const [email, setEmail] = useState('');
